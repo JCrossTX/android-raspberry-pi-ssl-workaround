@@ -94,3 +94,23 @@ cd android-raspberry-pi
 
 - Depending on your hardware and internet connection, downloading and building may take 8h or more.  
 - After the successful build, find the fastboot images at `./out/images.tar.gz` or sdcard image at `./out/sdcard.img`.
+
+### SSL Workaround
+
+Create your own certificate, renewed by itself.
+
+Tesla Android's built-in certificate (device.teslaandroid.com) ran out on 11 December 2026. The car's browser only hands
+out its location on a page with a valid certificate, so Tesla Android stopped getting the car's position.
+
+This gives the Pi a certificate for a free duckdns.org name of your own and serves Tesla Android's page with it on port 8443.
+
+It runs in Termux on the Pi, without root, and changes nothing in Tesla Android, so Tesla Android updates don't undo it.
+
+- Go to https://www.duckdns.org and create a username with a token and create a URL
+- Download Termux and Termux:Boot to your Tesla Android machine (on F-Droid)
+- Run Termux:Boot then open Termux
+
+termux-setup-storage
+bash ~/storage/downloads/tesla-https.sh
+
+- Once that is setup then https://[whatever you picked].duckdns.org:8443 will load https://device.teslaandroid.com on your machine with a valid SSL certificate
