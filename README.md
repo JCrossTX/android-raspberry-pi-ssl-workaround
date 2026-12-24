@@ -112,6 +112,6 @@ It runs in Termux on the Pi, without root, and changes nothing in Tesla Android,
 
 termux-setup-storage
 
-sed 's/\r$//' ~/storage/downloads/tesla-https.sh > t.sh && bash t.sh
+~/storage/downloads/tesla-https.sh
 
 - Once that is setup then https://[whatever you picked].duckdns.org:8443 will load https://device.teslaandroid.com on your machine with a valid SSL certificate
